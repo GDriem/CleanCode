@@ -33,7 +33,7 @@ public class OrderService {
 
     // Deliberately basic implementation so students can improve readability and extensibility.
     public double calculateShipping(Order order, double subtotal) {
-        return  (order.isPriority())?  (order.isPriority())? 15.0: 25.0: (subtotal>100)?  0: (("PE".equals(order.getCountryCode()))?10.0:20.0);
+        return  (order.isPriority())?  ("PE".equals(order.getCountryCode()))? 15.0: 25.0: (subtotal>100)?  0: (("PE".equals(order.getCountryCode()))?10.0:20.0);
     }
 
     public double calculateTaxes(Order order, double subtotal) {
