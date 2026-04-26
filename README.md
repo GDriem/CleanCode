@@ -93,6 +93,23 @@ Entrega esperada:
 - Riesgo que genera.
 - Solucion aplicada.
 
+#### Bugs detectados
+- Bug 1 es de Diseño: App.java no soporta múltiples órdenes 
+
+App.java solo procesa una orden y es la primera que se hace. A pesar de que las ordenes se pueden guardar en una lista, no hay loop recorrda las ordenes existenes, si se añade una segunda orden se tiene que duplicar todo el bloque manualmente para visualizar los resultados.
+
+- Bug 2 es tipo Funcional: IDs repetidos se generan
+
+Nada impide crear dos órdenes con el mismo ID por lo que ambas se generan con el mismo ID son problema alguno.
+
+```
+Order order1 = new Order("ORD-1001", "Ada Lovelace", "HN", false);
+Order order2 = new Order("ORD-1001", "Luna Lunera", "CAN", true); 
+```
+
+
+
+
 ### No Rompas Nada
 
 Regla:
