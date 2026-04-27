@@ -90,4 +90,33 @@ class OrderServiceTest {
 
         assertEquals(312.50, total);
     }
+
+    //reto extra de paises sorpresa
+    @Test
+    void calculateTotal_forPaisSorpresaMexico_ShippinhShouldBeFreeTax16() {
+        Order order = new Order("ORD-9", "Speedy Gonzalez", "MX", false);
+        order.addItem(new OrderItem("Teddy Bear", 1,220));
+
+        double total = service.calculateTotal(order);
+
+        assertEquals(255.2, total);
+    }
+    @Test
+    void calculateTotal_forPaisSorpresaArgentina_ShippinhShouldBe20Tax21() {
+        Order order = new Order("ORD-10", "Box Bunny", "AR", false);
+        order.addItem(new OrderItem("Shoe Laces", 4,23));
+
+        double total = service.calculateTotal(order);
+
+        assertEquals(131.32, total);
+    }
+    @Test
+    void calculateTotal_forPaisSorpresaColombia_ShippinhShouldBeFreeTax19() {
+        Order order = new Order("ORD-11", "Pato Lucas", "CO", false);
+        order.addItem(new OrderItem("Pool", 1,400));
+
+        double total = service.calculateTotal(order);
+
+        assertEquals(476, total);
+    }
 }
