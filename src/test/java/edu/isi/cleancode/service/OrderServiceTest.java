@@ -1,6 +1,7 @@
 package edu.isi.cleancode.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 import edu.isi.cleancode.model.Order;
@@ -38,5 +39,25 @@ class OrderServiceTest {
         double total = service.calculateTotal(order);
 
         assertEquals(135.0, total);
+    }
+
+    @Test
+    void calculateTotal_forUnknownCountry_shouldUseDefaultTax() {
+        Order order = new Order("ORD-4", "Juanguason Perez", "SR", false);
+        order.addItem(new OrderItem("PLAGUE INC", 1, 100));
+
+        double total = service.calculateTotal(order);
+
+        assertTrue(total > 100);
+    }
+
+    @Test
+    void calculateTotal_forPriorityOrderFromOtherCountry_shouldIncludePriorityShipping() {
+        Order order = new Order("ORD-5", "Lionel Messi", "AW", true);
+        order.addItem(new OrderItem("CAMELLO", 1, 50));
+
+        double total = service.calculateTotal(order);
+
+        assertTrue(total > 50);
     }
 }
