@@ -39,4 +39,42 @@ class OrderServiceTest {
 
         assertEquals(135.0, total);
     }
+    
+    //Casos Frontera
+
+    // Envio gratis solo si subtotal > 100
+    @Test
+    void calculateTotal_whenSubtotalIsExactly100_shouldNotHaveFreeShipping() {
+        Order order = new Order("ORD-4", "Test User", "PE", false);
+        order.addItem(new OrderItem("ITEM", 1, 100));
+
+        double total = service.calculateTotal(order);
+
+        
+        assertEquals(128, total);
+    }
+
+    // Pais no contemplado tax = 15%
+    @Test
+    void calculateTotal_forUnknownCountry_shouldUse15PercentTax() {
+        Order order = new Order("ORD-6", "Test User", "US", false);
+        order.addItem(new OrderItem("ITEM", 1, 200));
+
+        double total = service.calculateTotal(order);
+
+        
+        assertEquals(230, total);
+    }
+
+    //Prioridad internacional
+    @Test
+    void calculateTotal_forInternationalPriorityOrder_shouldIncludePriorityShipping() {
+        Order order = new Order("ORD-7", "Test User", "HN", true);
+        order.addItem(new OrderItem("ITEM", 1, 100));
+
+        double total = service.calculateTotal(order);
+        // subtotal = 100, shipping = 25, tax = 15;
+        // total = subtotal + shipping + tax
+        assertEquals(140, total);
+    }
 }
