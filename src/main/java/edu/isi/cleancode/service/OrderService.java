@@ -3,7 +3,12 @@ package edu.isi.cleancode.service;
 import edu.isi.cleancode.model.Order;
 import edu.isi.cleancode.model.OrderItem;
 
+
 public class OrderService {
+
+    private TaxCalculator taxCalculator = new TaxCalculator();
+    private ShippingCalculator shippingCalculator = new ShippingCalculator();
+
 
     public String generateSummary(Order order) {
         double subtotal = 0;
@@ -11,8 +16,8 @@ public class OrderService {
             subtotal += item.subtotal();
         }
 
-        double shipping = calculateShipping(order, subtotal);
-        double taxes = calculateTaxes(order, subtotal);
+        double shipping = shippingCalculator.calculateShipping(order, subtotal);
+        double taxes =  taxCalculator.calculateTax(order.getCountryCode(), subtotal);
         double total = subtotal + shipping + taxes;
 
         return "Order " + order.getId() + " for " + order.getCustomerName()
@@ -24,12 +29,16 @@ public class OrderService {
 
     public double calculateTotal(Order order) {
         double subtotal = 0;
+
         for (OrderItem item : order.getItems()) {
-            subtotal += item.subtotal();
+            subtotal += item.getQuantity() * item.getUnitPrice();
         }
 
-        return round2(subtotal + calculateShipping(order, subtotal) + calculateTaxes(order, subtotal));
-    }
+        double shipping = shippingCalculator.calculateShipping(order, subtotal);
+        double tax = taxCalculator.calculateTax(order.getCountryCode(), subtotal);
+
+        return subtotal + shipping + tax;
+}
 
     // Deliberately basic implementation so students can improve readability and extensibility.
     public double calculateShipping(Order order, double subtotal) {
